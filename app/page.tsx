@@ -443,7 +443,7 @@ function StepMockup({ step }: { step: number }) {
           <span className="text-[10px] text-stone-500">品牌选择</span>
         </div>
         <div className="flex gap-1.5">
-          {['哈啰租车', '神州租车'].map((b) => (
+          {['神州租车', '一嗨租车'].map((b) => (
             <span key={b} className="text-[9px] px-2 py-1 rounded bg-blue-50 text-blue-600 border border-blue-100">{b}</span>
           ))}
         </div>

@@ -360,7 +360,7 @@ export default function NewStrategyPage() {
               type="text"
               value={ownBrand}
               onChange={e => setOwnBrand(e.target.value)}
-              placeholder="例：哈啰租车"
+              placeholder="例：神州租车"
               className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
             />
           </div>
