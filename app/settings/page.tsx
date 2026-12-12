@@ -391,7 +391,7 @@ function SourcesTab() {
             <div className="space-y-4">
               <div className="card p-4 space-y-3">
                 <h4 className="text-sm font-bold text-slate-900">导入 App Store 评论</h4>
-                <input value={brand} onChange={e => setBrand(e.target.value)} placeholder="品牌名称（可选，如：哈啰单车）" className="w-full border rounded-lg px-3 py-2 text-sm" />
+                <input value={brand} onChange={e => setBrand(e.target.value)} placeholder="品牌名称（可选，如：神州租车）" className="w-full border rounded-lg px-3 py-2 text-sm" />
                 <div
                   onDragOver={e => { e.preventDefault(); setDragOver(true); }}
                   onDragLeave={() => setDragOver(false)}

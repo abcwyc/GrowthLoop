@@ -177,7 +177,9 @@ function initSchema(db: Database.Database) {
     db.exec("ALTER TABLE sandbox_scenarios ADD COLUMN input_data TEXT");
   }
 
-  // Seed Weibo data source
+  // Seed Weibo data source.
+  // Headers are stored with an `${ENV_NAME}` placeholder instead of a real credential;
+  // lib/data-adapter.ts resolves them from process.env right before a request is sent.
   const srcCount = db.prepare('SELECT COUNT(*) as count FROM data_sources WHERE name = ?').get('微博实时搜索') as { count: number };
   if (srcCount.count === 0) {
     db.prepare(
@@ -189,7 +191,7 @@ function initSchema(db: Database.Database) {
       'https://api.tikhub.io/api/v1/weibo/web_v2/fetch_realtime_search',
       'GET',
       JSON.stringify({
-        Authorization: 'Bearer 0pBeLJ4/3FqailXMDaiW0kXpOQOGe7xl3QfpjRy4eP631WS9KDiCfWK+Kw==',
+        Authorization: 'Bearer ${TIKHUB_API_TOKEN}',
       }),
       JSON.stringify({
         query: '{brand}',

@@ -277,7 +277,7 @@ export default function ReviewMinePage() {
               <input
                 value={brand}
                 onChange={e => setBrand(e.target.value)}
-                placeholder="关联品牌名称（可选，如：哈啰出行）"
+                placeholder="关联品牌名称（可选，如：携程租车）"
                 className="flex-1 max-w-xs px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
               />
               <span className="text-xs text-slate-400">指定后将自动关联到该品牌的雷达分析</span>
