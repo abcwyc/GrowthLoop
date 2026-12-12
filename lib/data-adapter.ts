@@ -23,6 +23,36 @@ function resolveTemplate(value: string, vars: Record<string, string>): string {
   return value.replace(/\{(\w+)\}/g, (_, key) => vars[key] ?? '');
 }
 
+// `${ENV_NAME}` placeholders inside stored headers (e.g. "Bearer ${TIKHUB_API_TOKEN}") are resolved
+// from process.env at request time, so credentials never need to be hard-coded or stored in the DB seed.
+const ENV_PLACEHOLDER = /\$\{([A-Za-z_][A-Za-z0-9_]*)\}/g;
+
+function resolveHeaderEnv(sourceName: string, headers: Record<string, string>): Record<string, string> {
+  const missing = new Set<string>();
+  const resolved: Record<string, string> = {};
+
+  for (const [key, value] of Object.entries(headers)) {
+    resolved[key] = value.replace(ENV_PLACEHOLDER, (_match, name: string) => {
+      const envValue = process.env[name];
+      if (!envValue) {
+        missing.add(name);
+        return '';
+      }
+      return envValue;
+    });
+  }
+
+  if (missing.size > 0) {
+    const names = [...missing].join(', ');
+    throw new Error(
+      `Data source "${sourceName}" needs environment variable(s) ${names}, which are not set. ` +
+      `Add them to .env (see .env.example) and restart the server.`,
+    );
+  }
+
+  return resolved;
+}
+
 export async function fetchFromDataSource(
   config: DataSourceConfig,
   brand: string,
@@ -42,7 +72,7 @@ export async function fetchFromDataSource(
       url.searchParams.append(k, resolveTemplate(v, { brand }));
     }
 
-    const headers: Record<string, string> = { ...config.headers };
+    const headers = resolveHeaderEnv(config.name, config.headers);
     if (!headers['Content-Type'] && !headers['content-type']) {
       headers['accept'] = headers['accept'] || 'application/json';
     }
